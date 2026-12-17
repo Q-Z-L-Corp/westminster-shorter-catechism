@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
 	title: "Westminster Shorter Catechism",
@@ -15,6 +16,22 @@ export default function RootLayout({
 		<html lang="en">
 			<head>
 				<script src="https://cdn.tailwindcss.com"></script>
+				{process.env.NODE_ENV === "production" && (
+					<>
+						<Script
+							async
+							src="https://www.googletagmanager.com/gtag/js?id=G-7FLWKP07XC"
+						/>
+						<Script id="google-analytics">
+							{`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-7FLWKP07XC');
+              `}
+						</Script>
+					</>
+				)}
 				<link
 					href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
 					rel="stylesheet"
